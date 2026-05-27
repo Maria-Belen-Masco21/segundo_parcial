@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Editar Pedido - TechBol{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+<div class="card-header"><h3>Editar Pedido</h3></div>
+<div class="card-body">
+<form method="POST">
+<div class="mb-3">
+<label>Fecha</label>
+<input type="date" name="fecha" value="{{ pedido.fecha }}" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Monto (Bs.)</label>
+<input type="number" name="monto" step="0.01" min="0" value="{{ pedido.monto }}" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Cliente</label>
+<select name="cliente_id" class="form-select" required>
+{% for cliente in clientes %}
+<option value="{{ cliente.id }}" {% if cliente.id == pedido.cliente_id %}selected{% endif %}>{{ cliente.nombre }}</option>
+{% endfor %}
+</select>
+</div>
+<div class="mb-3">
+<label>Producto</label>
+<select name="producto_id" class="form-select" required>
+{% for producto in productos %}
+<option value="{{ producto.id }}" {% if producto.id == pedido.producto_id %}selected{% endif %}>{{ producto.nombre }} (Bs. {{ "%.2f"|format(producto.precio) }})</option>
+{% endfor %}
+</select>
+</div>
+<button class="btn btn-warning">Actualizar</button>
+<a href="{{ url_for('bp_pedidos.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+</div>
+</div>
+{% endblock %}

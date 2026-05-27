@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Nuevo Producto - TechBol{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+<div class="card-header"><h3>Registrar Producto</h3></div>
+<div class="card-body">
+<form method="POST">
+<div class="mb-3">
+<label>Nombre</label>
+<input type="text" name="nombre" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Precio (Bs.)</label>
+<input type="number" name="precio" step="0.01" min="0" class="form-control" required>
+</div>
+<div class="mb-3">
+<label>Stock</label>
+<input type="number" name="stock" min="0" class="form-control" required>
+</div>
+<button class="btn btn-success">Guardar</button>
+<a href="{{ url_for('bp_productos.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+</form>
+</div>
+</div>
+{% endblock %}
